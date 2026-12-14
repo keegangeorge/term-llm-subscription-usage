@@ -1,0 +1,113 @@
+/* Pinned sidebar footer, independent of the active Varnish / Hub Studio theme. */
+.su-strip {
+  --su-codex: light-dark(#187b68, #74bba8);
+  --su-claude: light-dark(#ad613d, #d79b7e);
+  --su-gemini: light-dark(#3a6bc4, #8ab4f8);
+  flex: 0 0 auto;
+  min-width: 0;
+  box-sizing: border-box;
+  width: 100%;
+  margin: auto 0 0;
+  border-top: 1px solid var(--border, #ffffff15);
+  background: var(--surface, #141418);
+  color: var(--text, #ededef);
+  font-family: inherit;
+  position: relative;
+}
+.su-strip [hidden] { display: none !important; }
+.su-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 44px 12px 14px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  font-size: 12px;
+  font-weight: 550;
+}
+.su-summary::-webkit-details-marker { display: none; }
+.su-summary:hover { background: var(--bg-accent, #ffffff08); }
+.su-summary:focus-visible { outline: 2px solid var(--su-codex); outline-offset: -3px; border-radius: 5px; }
+.su-chevron { display: inline-block; color: var(--text-muted, #999); font-size: 19px; line-height: 12px; transition: transform 150ms ease; }
+.su-details[open] > .su-summary .su-chevron { transform: rotate(90deg); }
+.su-body { max-height: min(390px, 43vh); overflow-y: auto; overscroll-behavior: contain; padding: 0 14px 8px; scrollbar-width: thin; }
+.su-details:not([open]) > .su-body { display: none; }
+.su-grid { display: grid; gap: 13px; }
+.su-card { --su-color: var(--su-codex); min-width: 0; }
+.su-card[data-provider="claude-bin"] { --su-color: var(--su-claude); }
+.su-card[data-provider="agy-bin"] { --su-color: var(--su-gemini); }
+.su-card + .su-card { border-top: 1px solid var(--border, #ffffff15); padding-top: 12px; }
+.su-head { display: flex; align-items: center; gap: 7px; margin-bottom: 10px; min-height: 17px; }
+.su-mark { color: var(--su-color); font-size: 13px; line-height: 1; font-weight: 700; }
+.su-name { font-size: 13px; font-weight: 600; margin: 0; line-height: 1.2; }
+.su-plan { margin-left: auto; font-size: 11px; text-transform: capitalize; color: var(--text-muted, #999); }
+.su-status { color: var(--accent-amber, #c98b36); font-size: 10px; }
+.su-window { display: grid; grid-template-columns: 44px minmax(12px, 1fr) 80px; align-items: center; column-gap: 7px; row-gap: 4px; }
+.su-window + .su-window { margin-top: 10px; }
+.su-group { margin: 12px 0 8px; font-size: 11px; font-weight: 600; line-height: 1.2; color: var(--text-muted, #999); }
+.su-label { font-size: 12px; color: var(--text-muted, #999); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.su-track { height: 4px; overflow: hidden; border-radius: 5px; background: color-mix(in srgb, var(--text-muted, #999) 15%, transparent); }
+.su-fill { display: block; height: 100%; border-radius: inherit; background: var(--su-color); transition: width 600ms ease; }
+.su-percent { text-align: right; white-space: nowrap; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--text, #eee); }
+.su-reset { grid-column: 2 / -1; text-align: right; font-size: 11px; line-height: 1.3; color: var(--text-muted, #999); font-variant-numeric: tabular-nums; }
+.su-provider-note { margin: 7px 0 0; font-size: 10px; line-height: 1.45; color: var(--text-muted, #999); }
+.su-window[data-level="warn"] .su-fill { background: var(--accent-amber, #d9a440); }
+.su-window[data-level="critical"] .su-fill { background: var(--danger, #e37474); }
+.su-window[data-level="critical"] .su-percent { color: var(--danger, #e37474); }
+.su-old .su-track { opacity: .45; }
+.su-empty { color: var(--text-muted, #999); font-size: 11px; padding: 4px 0; }
+.su-explanation { margin: 12px 0 0; font-size: 10px; color: var(--text-muted, #999); line-height: 1.4; }
+.su-footer { display: flex; align-items: center; justify-content: space-between; gap: 5px; min-height: 25px; }
+.su-freshness { font-size: 10px; line-height: 1.4; color: var(--text-muted, #999); }
+.su-refresh { display: grid; place-items: center; flex: 0 0 auto; width: 26px; height: 26px; padding: 5px; border: 0; border-radius: 6px; background: transparent; color: var(--text-muted, #999); cursor: pointer; }
+.su-refresh svg { width: 14px; height: 14px; }
+.su-refresh:hover:not(:disabled) { background: var(--bg-accent, #ffffff0a); color: var(--text, #eee); }
+.su-refresh:focus-visible { outline: 2px solid var(--su-codex); outline-offset: 1px; }
+.su-refresh:disabled { cursor: wait; opacity: .5; }
+.su-busy svg { animation: su-spin 1.5s linear infinite; }
+@keyframes su-spin { to { transform: rotate(360deg); } }
+
+
+/* Shared small icon button (minimize / restore). */
+.su-icon-button { display: grid; place-items: center; width: 26px; height: 26px; padding: 5px; border: 0; border-radius: 6px; background: transparent; color: var(--text-muted, #999); cursor: pointer; }
+.su-icon-button svg { width: 14px; height: 14px; }
+.su-icon-button:hover { background: var(--bg-accent, #ffffff0a); color: var(--text, #eee); }
+.su-icon-button:focus-visible { outline: 2px solid var(--su-codex); outline-offset: 1px; }
+.su-minimize { position: absolute; top: 7px; right: 9px; }
+
+/* Minimized: one row of provider chips (icon + a thin bar per shared pool), details on hover / keyboard focus. */
+.su-mini { position: relative; display: flex; align-items: center; gap: 6px; padding: 6px 9px 6px 10px; }
+.su-rings { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; flex: 1 1 auto; min-width: 0; }
+.su-chip { --su-color: var(--su-codex); display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 7px 0 6px; border-radius: 7px; cursor: default; outline: none; }
+.su-chip[data-provider="claude-bin"] { --su-color: var(--su-claude); }
+.su-chip[data-provider="agy-bin"] { --su-color: var(--su-gemini); }
+.su-chip:hover, .su-chip:focus-visible { background: var(--bg-accent, #ffffff0a); }
+.su-chip:focus-visible { box-shadow: 0 0 0 2px var(--su-codex); }
+.su-chip .su-mark { font-size: 12px; }
+.su-bars { display: grid; gap: 3px; width: 36px; }
+.su-bar { display: block; height: 4px; border-radius: 2px; overflow: hidden; background: color-mix(in srgb, var(--text-muted, #999) 22%, transparent); }
+.su-bar-fill { display: block; height: 100%; border-radius: inherit; background: var(--su-color); transition: width 600ms ease; }
+.su-bar[data-level="warn"] .su-bar-fill { background: var(--accent-amber, #d9a440); }
+.su-bar[data-level="critical"] .su-bar-fill { background: var(--danger, #e37474); }
+.su-chip.su-old .su-bars { opacity: .45; }
+.su-mini-empty { font-size: 11px; color: var(--text-muted, #999); padding: 5px 2px; }
+
+/* OpenAI mark is an SVG; size it like the text glyphs. */
+.su-mark-icon { display: inline-grid; place-items: center; width: 1em; height: 1em; }
+.su-mark-icon svg { width: 100%; height: 100%; }
+
+/* Tooltip spans the strip width above the row so it never clips at the sidebar edge. */
+.su-tip { position: absolute; left: 8px; right: 8px; bottom: calc(100% + 6px); z-index: 20; display: grid; gap: 4px; padding: 9px 11px; border: 1px solid var(--border, #ffffff15); border-radius: 8px; background: var(--surface, #141418); box-shadow: 0 8px 24px #0000004d; color: var(--text, #eee); font-size: 12px; line-height: 1.35; pointer-events: none; opacity: 0; transform: translateY(3px); transition: opacity 120ms ease, transform 120ms ease; }
+.su-chip:hover .su-tip, .su-chip:focus-visible .su-tip { opacity: 1; transform: none; }
+.su-tip-head { display: flex; align-items: center; gap: 6px; margin-bottom: 1px; }
+.su-tip-head strong { font-weight: 600; }
+.su-tip-head .su-status { margin-left: auto; }
+.su-tip-row { display: grid; grid-template-columns: 48px auto 1fr; align-items: baseline; gap: 8px; }
+.su-tip-window { color: var(--text-muted, #999); }
+.su-tip-group { margin-top: 5px; padding-top: 6px; border-top: 1px solid var(--border, #ffffff15); font-size: 11px; font-weight: 600; color: var(--text-muted, #999); }
+.su-tip-percent { font-variant-numeric: tabular-nums; }
+.su-tip-row[data-level="critical"] .su-tip-percent { color: var(--danger, #e37474); }
+.su-tip-reset { justify-self: end; font-size: 11px; color: var(--text-muted, #999); font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) { .su-fill, .su-chevron, .su-bar-fill, .su-tip { transition: none; } .su-busy svg { animation: none; } }

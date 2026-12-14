@@ -1,0 +1,4 @@
+title: Subscription usage
+description: Live Codex, Claude and Gemini (Antigravity) subscription allowances
+mount: subscription-usage
+command: ["python3", "server.py", "--port", "$PORT"]
