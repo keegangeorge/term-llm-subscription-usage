@@ -4,6 +4,12 @@ A [term-llm](https://github.com/term-llm/term-llm) web UI extension that pins yo
 
 Percentages are quota used as reported by the provider, not token counts. Bars turn amber at 70% and red at 90%. A provider that has never reported limits on that server is hidden.
 
+| Expanded | Minimized |
+| --- | --- |
+| ![Expanded panel with Codex and Claude limits](.github/expanded.png) | ![Minimized row with a tooltip open on Claude](.github/minimized.png) |
+
+_Fictional usage numbers on a throwaway server, stock term-llm UI._
+
 ## Install
 
 Run these on the machine that serves your term-llm web UI, as the same user.
